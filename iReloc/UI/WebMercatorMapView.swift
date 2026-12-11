@@ -195,7 +195,7 @@ final class WebMercatorCanvasView: UIView, UIGestureRecognizerDelegate {
     private var doubleTapGesture: UITapGestureRecognizer?
     private var singleTapGesture: UITapGestureRecognizer?
 
-    private var activeCoord = CLLocationCoordinate2D(latitude: 37.334606, longitude: -122.009102)
+    private var activeCoord = CLLocationCoordinate2D(latitude: 32.8425, longitude: -117.2484)
     private var pendingCoord: CLLocationCoordinate2D?
     private var realLocationCoord: CLLocationCoordinate2D?
     private var showActivePin = true

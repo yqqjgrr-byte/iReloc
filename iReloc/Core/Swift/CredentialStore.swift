@@ -411,7 +411,7 @@ public final class CredentialStore {
     public var lastTargetLocation: TargetLocation {
         get {
             if defaults.object(forKey: Keys.lastLatitude) == nil {
-                return TargetLocation(latitude: 37.334606, longitude: -122.009102, altitude: 20.0)
+                return TargetLocation(latitude: 32.8425, longitude: -117.2484, altitude: 20.0)
             }
             return TargetLocation(
                 latitude: defaults.double(forKey: Keys.lastLatitude),
@@ -550,11 +550,20 @@ public final class CredentialStore {
     private static let starterAppleParkID = UUID(uuidString: "10000000-0000-4000-8000-000000000001")!
     private static let starterTokyoStationID = UUID(uuidString: "10000000-0000-4000-8000-000000000002")!
     private static let starterTaipei101ID = UUID(uuidString: "10000000-0000-4000-8000-000000000003")!
+    private static let starterRueMichaelID = UUID(uuidString: "10000000-0000-4000-8000-000000000004")!
 
     public func loadFavorites() -> [FavoriteLocation] {
         guard let data = defaults.data(forKey: Keys.favorites),
               let decoded = try? JSONDecoder().decode([FavoriteLocation].self, from: data) else {
             return [
+                FavoriteLocation(
+                    id: Self.starterRueMichaelID,
+                    name: "Rue Michael",
+                    subtitle: "San Diego, CA",
+                    latitude: 32.8425,
+                    longitude: -117.2484,
+                    altitude: 20.0
+                ),
                 FavoriteLocation(
                     id: Self.starterAppleParkID,
                     name: "Apple Park",
