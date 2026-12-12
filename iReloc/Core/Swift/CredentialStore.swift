@@ -560,6 +560,8 @@ public final class CredentialStore {
     private static let starterTaipei101ID = UUID(uuidString: "10000000-0000-4000-8000-000000000003")!
     private static let starterRueMichaelID = UUID(uuidString: "10000000-0000-4000-8000-000000000004")!
     private static let starterLosAngelesID = UUID(uuidString: "10000000-0000-4000-8000-000000000005")!
+    private static let starterMt603WfcID = UUID(uuidString: "10000000-0000-4000-8000-000000000006")!
+    private static let starterHongKongID = UUID(uuidString: "10000000-0000-4000-8000-000000000007")!
 
     public func loadFavorites() -> [FavoriteLocation] {
         guard let data = defaults.data(forKey: Keys.favorites),
@@ -571,6 +573,22 @@ public final class CredentialStore {
                     subtitle: "Los Angeles, CA",
                     latitude: 34.0522,
                     longitude: -118.2437,
+                    altitude: 20.0
+                ),
+                FavoriteLocation(
+                    id: Self.starterMt603WfcID,
+                    name: "mt603 WFC",
+                    subtitle: "Los Angeles, CA",
+                    latitude: 34.0522,
+                    longitude: -118.2437,
+                    altitude: 20.0
+                ),
+                FavoriteLocation(
+                    id: Self.starterHongKongID,
+                    name: "Hong Kong",
+                    subtitle: "Hong Kong",
+                    latitude: 22.2783,
+                    longitude: 114.1747,
                     altitude: 20.0
                 ),
                 FavoriteLocation(
@@ -607,15 +625,35 @@ public final class CredentialStore {
                 ),
             ]
         }
-        if !decoded.contains(where: { $0.id == Self.starterLosAngelesID }) {
-            let updated = [FavoriteLocation(
+        let presetFavorites = [
+            FavoriteLocation(
                 id: Self.starterLosAngelesID,
                 name: "Los Angeles",
                 subtitle: "Los Angeles, CA",
                 latitude: 34.0522,
                 longitude: -118.2437,
                 altitude: 20.0
-            )] + decoded
+            ),
+            FavoriteLocation(
+                id: Self.starterMt603WfcID,
+                name: "mt603 WFC",
+                subtitle: "Los Angeles, CA",
+                latitude: 34.0522,
+                longitude: -118.2437,
+                altitude: 20.0
+            ),
+            FavoriteLocation(
+                id: Self.starterHongKongID,
+                name: "Hong Kong",
+                subtitle: "Hong Kong",
+                latitude: 22.2783,
+                longitude: 114.1747,
+                altitude: 20.0
+            ),
+        ]
+        let missing = presetFavorites.filter { preset in !decoded.contains(where: { $0.id == preset.id }) }
+        if !missing.isEmpty {
+            let updated = missing + decoded
             saveFavorites(updated)
             return updated
         }
