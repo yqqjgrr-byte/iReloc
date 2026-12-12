@@ -570,7 +570,7 @@ public final class CredentialStore {
             return [
                 FavoriteLocation(
                     id: Self.starterLosAngelesID,
-                    name: "ax603 洛杉矶",
+                    name: "ax603 洛杉矶01",
                     subtitle: "Los Angeles, CA",
                     latitude: 34.0522,
                     longitude: -118.2437,
@@ -578,7 +578,7 @@ public final class CredentialStore {
                 ),
                 FavoriteLocation(
                     id: Self.starterMt603WfcID,
-                    name: "mt603 洛杉矶",
+                    name: "mt603 美国住宅",
                     subtitle: "Los Angeles, CA",
                     latitude: 34.0522,
                     longitude: -118.2437,
@@ -586,7 +586,7 @@ public final class CredentialStore {
                 ),
                 FavoriteLocation(
                     id: Self.starterHongKongID,
-                    name: "香港住宅",
+                    name: "ax603 香港住宅",
                     subtitle: "Hong Kong",
                     latitude: 22.2783,
                     longitude: 114.1747,
@@ -594,7 +594,7 @@ public final class CredentialStore {
                 ),
                 FavoriteLocation(
                     id: Self.starterTampaID,
-                    name: "小火箭坦帕",
+                    name: "小火箭 美国原生7",
                     subtitle: "Tampa, FL",
                     latitude: 27.9455,
                     longitude: -82.4598,
@@ -602,7 +602,7 @@ public final class CredentialStore {
                 ),
                 FavoriteLocation(
                     id: Self.starterRueMichaelID,
-                    name: "Rue Michael",
+                    name: "UR Rue Michael",
                     subtitle: "San Diego, CA",
                     latitude: 32.8425,
                     longitude: -117.2484,
@@ -637,7 +637,7 @@ public final class CredentialStore {
         let presetFavorites = [
             FavoriteLocation(
                 id: Self.starterLosAngelesID,
-                name: "ax603 洛杉矶",
+                name: "ax603 洛杉矶01",
                 subtitle: "Los Angeles, CA",
                 latitude: 34.0522,
                 longitude: -118.2437,
@@ -645,7 +645,7 @@ public final class CredentialStore {
             ),
             FavoriteLocation(
                 id: Self.starterMt603WfcID,
-                name: "mt603 洛杉矶",
+                name: "mt603 美国住宅",
                 subtitle: "Los Angeles, CA",
                 latitude: 34.0522,
                 longitude: -118.2437,
@@ -653,7 +653,7 @@ public final class CredentialStore {
             ),
             FavoriteLocation(
                 id: Self.starterHongKongID,
-                name: "香港住宅",
+                name: "ax603 香港住宅",
                 subtitle: "Hong Kong",
                 latitude: 22.2783,
                 longitude: 114.1747,
@@ -661,10 +661,18 @@ public final class CredentialStore {
             ),
             FavoriteLocation(
                 id: Self.starterTampaID,
-                name: "小火箭坦帕",
+                name: "小火箭 美国原生7",
                 subtitle: "Tampa, FL",
                 latitude: 27.9455,
                 longitude: -82.4598,
+                altitude: 20.0
+            ),
+            FavoriteLocation(
+                id: Self.starterRueMichaelID,
+                name: "UR Rue Michael",
+                subtitle: "San Diego, CA",
+                latitude: 32.8425,
+                longitude: -117.2484,
                 altitude: 20.0
             ),
         ]
