@@ -570,7 +570,7 @@ public final class CredentialStore {
             return [
                 FavoriteLocation(
                     id: Self.starterLosAngelesID,
-                    name: "Los Angeles",
+                    name: "ax603 洛杉矶",
                     subtitle: "Los Angeles, CA",
                     latitude: 34.0522,
                     longitude: -118.2437,
@@ -578,7 +578,7 @@ public final class CredentialStore {
                 ),
                 FavoriteLocation(
                     id: Self.starterMt603WfcID,
-                    name: "mt603 WFC",
+                    name: "mt603 洛杉矶",
                     subtitle: "Los Angeles, CA",
                     latitude: 34.0522,
                     longitude: -118.2437,
@@ -586,7 +586,7 @@ public final class CredentialStore {
                 ),
                 FavoriteLocation(
                     id: Self.starterHongKongID,
-                    name: "Hong Kong",
+                    name: "香港住宅",
                     subtitle: "Hong Kong",
                     latitude: 22.2783,
                     longitude: 114.1747,
@@ -594,7 +594,7 @@ public final class CredentialStore {
                 ),
                 FavoriteLocation(
                     id: Self.starterTampaID,
-                    name: "Tampa",
+                    name: "小火箭坦帕",
                     subtitle: "Tampa, FL",
                     latitude: 27.9455,
                     longitude: -82.4598,
@@ -637,7 +637,7 @@ public final class CredentialStore {
         let presetFavorites = [
             FavoriteLocation(
                 id: Self.starterLosAngelesID,
-                name: "Los Angeles",
+                name: "ax603 洛杉矶",
                 subtitle: "Los Angeles, CA",
                 latitude: 34.0522,
                 longitude: -118.2437,
@@ -645,7 +645,7 @@ public final class CredentialStore {
             ),
             FavoriteLocation(
                 id: Self.starterMt603WfcID,
-                name: "mt603 WFC",
+                name: "mt603 洛杉矶",
                 subtitle: "Los Angeles, CA",
                 latitude: 34.0522,
                 longitude: -118.2437,
@@ -653,7 +653,7 @@ public final class CredentialStore {
             ),
             FavoriteLocation(
                 id: Self.starterHongKongID,
-                name: "Hong Kong",
+                name: "香港住宅",
                 subtitle: "Hong Kong",
                 latitude: 22.2783,
                 longitude: 114.1747,
@@ -661,7 +661,7 @@ public final class CredentialStore {
             ),
             FavoriteLocation(
                 id: Self.starterTampaID,
-                name: "Tampa",
+                name: "小火箭坦帕",
                 subtitle: "Tampa, FL",
                 latitude: 27.9455,
                 longitude: -82.4598,
@@ -669,8 +669,22 @@ public final class CredentialStore {
             ),
         ]
         let missing = presetFavorites.filter { preset in !decoded.contains(where: { $0.id == preset.id }) }
-        if !missing.isEmpty {
-            let updated = missing + decoded
+        let renamed = decoded.map { favorite -> FavoriteLocation in
+            if let preset = presetFavorites.first(where: { $0.id == favorite.id }),
+               favorite.name != preset.name || favorite.subtitle != preset.subtitle {
+                return FavoriteLocation(
+                    id: favorite.id,
+                    name: preset.name,
+                    subtitle: preset.subtitle,
+                    latitude: favorite.latitude,
+                    longitude: favorite.longitude,
+                    altitude: favorite.altitude
+                )
+            }
+            return favorite
+        }
+        if !missing.isEmpty || renamed != decoded {
+            let updated = missing + renamed
             saveFavorites(updated)
             return updated
         }
