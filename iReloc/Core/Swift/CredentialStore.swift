@@ -349,6 +349,7 @@ public final class CredentialStore {
         static let lastLatitude = "ireloc.lastLat"
         static let lastLongitude = "ireloc.lastLon"
         static let lastAltitude = "ireloc.lastAlt"
+        static let laPresetApplied = "ireloc.laPresetApplied.v112"
     }
 
     public var intervalSeconds: Double {
@@ -410,8 +411,15 @@ public final class CredentialStore {
 
     public var lastTargetLocation: TargetLocation {
         get {
+            if !defaults.bool(forKey: Keys.laPresetApplied) {
+                defaults.set(true, forKey: Keys.laPresetApplied)
+                defaults.set(34.0522, forKey: Keys.lastLatitude)
+                defaults.set(-118.2437, forKey: Keys.lastLongitude)
+                defaults.set(20.0, forKey: Keys.lastAltitude)
+                return TargetLocation(latitude: 34.0522, longitude: -118.2437, altitude: 20.0)
+            }
             if defaults.object(forKey: Keys.lastLatitude) == nil {
-                return TargetLocation(latitude: 32.8425, longitude: -117.2484, altitude: 20.0)
+                return TargetLocation(latitude: 34.0522, longitude: -118.2437, altitude: 20.0)
             }
             return TargetLocation(
                 latitude: defaults.double(forKey: Keys.lastLatitude),
@@ -551,11 +559,20 @@ public final class CredentialStore {
     private static let starterTokyoStationID = UUID(uuidString: "10000000-0000-4000-8000-000000000002")!
     private static let starterTaipei101ID = UUID(uuidString: "10000000-0000-4000-8000-000000000003")!
     private static let starterRueMichaelID = UUID(uuidString: "10000000-0000-4000-8000-000000000004")!
+    private static let starterLosAngelesID = UUID(uuidString: "10000000-0000-4000-8000-000000000005")!
 
     public func loadFavorites() -> [FavoriteLocation] {
         guard let data = defaults.data(forKey: Keys.favorites),
               let decoded = try? JSONDecoder().decode([FavoriteLocation].self, from: data) else {
             return [
+                FavoriteLocation(
+                    id: Self.starterLosAngelesID,
+                    name: "Los Angeles",
+                    subtitle: "Los Angeles, CA",
+                    latitude: 34.0522,
+                    longitude: -118.2437,
+                    altitude: 20.0
+                ),
                 FavoriteLocation(
                     id: Self.starterRueMichaelID,
                     name: "Rue Michael",
@@ -589,6 +606,18 @@ public final class CredentialStore {
                     altitude: 12.0
                 ),
             ]
+        }
+        if !decoded.contains(where: { $0.id == Self.starterLosAngelesID }) {
+            let updated = [FavoriteLocation(
+                id: Self.starterLosAngelesID,
+                name: "Los Angeles",
+                subtitle: "Los Angeles, CA",
+                latitude: 34.0522,
+                longitude: -118.2437,
+                altitude: 20.0
+            )] + decoded
+            saveFavorites(updated)
+            return updated
         }
         return decoded
     }
