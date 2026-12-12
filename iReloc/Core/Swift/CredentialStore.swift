@@ -562,6 +562,7 @@ public final class CredentialStore {
     private static let starterLosAngelesID = UUID(uuidString: "10000000-0000-4000-8000-000000000005")!
     private static let starterMt603WfcID = UUID(uuidString: "10000000-0000-4000-8000-000000000006")!
     private static let starterHongKongID = UUID(uuidString: "10000000-0000-4000-8000-000000000007")!
+    private static let starterTampaID = UUID(uuidString: "10000000-0000-4000-8000-000000000008")!
 
     public func loadFavorites() -> [FavoriteLocation] {
         guard let data = defaults.data(forKey: Keys.favorites),
@@ -589,6 +590,14 @@ public final class CredentialStore {
                     subtitle: "Hong Kong",
                     latitude: 22.2783,
                     longitude: 114.1747,
+                    altitude: 20.0
+                ),
+                FavoriteLocation(
+                    id: Self.starterTampaID,
+                    name: "Tampa",
+                    subtitle: "Tampa, FL",
+                    latitude: 27.9455,
+                    longitude: -82.4598,
                     altitude: 20.0
                 ),
                 FavoriteLocation(
@@ -648,6 +657,14 @@ public final class CredentialStore {
                 subtitle: "Hong Kong",
                 latitude: 22.2783,
                 longitude: 114.1747,
+                altitude: 20.0
+            ),
+            FavoriteLocation(
+                id: Self.starterTampaID,
+                name: "Tampa",
+                subtitle: "Tampa, FL",
+                latitude: 27.9455,
+                longitude: -82.4598,
                 altitude: 20.0
             ),
         ]
